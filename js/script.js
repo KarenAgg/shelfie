@@ -3,16 +3,13 @@
 // ===== DOM ELEMENTS =====
 
 const resultsList = document.querySelector(".search-results");
+const searchForm = document.querySelector("#search-form");
+const searchInput = document.querySelector(".search-form__input");
 
 // ===== CALCULATIONS =====
 
-async function init() {
-  const books = await searchBooks("jane austen");
-
-  const booksResult = books.map((book) => formatBook(book));
-  console.log(booksResult);
-
-  console.log(renderBooks(booksResult));
+function init() {
+  searchForm.addEventListener("submit", handleSearch);
 }
 
 async function searchBooks(query) {
@@ -72,6 +69,21 @@ function renderBooks(books) {
 
     resultsList.appendChild(bookCard);
   });
+}
+
+async function handleSearch(event) {
+  event.preventDefault();
+
+  const search = searchInput.value.trim();
+
+  if (search === "") {
+    return alert("Please type an author or title");
+  }
+
+  const books = await searchBooks(search);
+  const booksResult = books.map((book) => formatBook(book));
+
+  renderBooks(booksResult);
 }
 
 init();

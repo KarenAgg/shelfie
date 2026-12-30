@@ -9,6 +9,20 @@
   <body>
     <h1>Shelfie</h1>
 
+    <form class="search-form" id="search-form">
+      <div class="search-form__field">
+        <label class="search-form__label" for="search">Search</label>
+        <input
+          class="search-form__input"
+          type="search"
+          id="search"
+          name="search"
+          placeholder="Search by title or author"
+        />
+        <button class="search-form__button" type="submit">Search</button>
+      </div>
+    </form>
+
     <ul class="search-results"></ul>
 
     <script src="js/script.js"></script>
