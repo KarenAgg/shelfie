@@ -6,7 +6,9 @@
 
 async function init() {
   const books = await searchBooks("pride and prejudice");
-  console.log(books);
+
+  const booksResult = books.map((book) => formatBook(book));
+  console.log(booksResult);
 }
 
 async function searchBooks(query) {
@@ -18,11 +20,20 @@ async function searchBooks(query) {
     }
 
     const result = await response.json();
-    //console.log(result.docs);
     return result.docs;
   } catch (error) {
     console.error(error.message);
   }
+}
+
+function formatBook(apiBook) {
+  return {
+    id: apiBook.key,
+    title: apiBook.title,
+    author: apiBook.author_name?.join(", ") ?? "Unknown author",
+    year: apiBook.first_publish_year ?? null,
+    coverId: apiBook.cover_i ?? null,
+  };
 }
 
 init();
