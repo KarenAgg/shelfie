@@ -2,13 +2,17 @@
 
 // ===== DOM ELEMENTS =====
 
+const resultsList = document.querySelector(".search-results");
+
 // ===== CALCULATIONS =====
 
 async function init() {
-  const books = await searchBooks("pride and prejudice");
+  const books = await searchBooks("jane austen");
 
   const booksResult = books.map((book) => formatBook(book));
   console.log(booksResult);
+
+  console.log(renderBooks(booksResult));
 }
 
 async function searchBooks(query) {
@@ -34,6 +38,32 @@ function formatBook(apiBook) {
     year: apiBook.first_publish_year ?? null,
     coverId: apiBook.cover_i ?? null,
   };
+}
+
+function createBookCard(book) {
+  const card = document.createElement("li");
+  card.classList.add("book-card");
+
+  const title = document.createElement("h3");
+  title.classList.add("book-card__title");
+  title.textContent = book.title;
+
+  const author = document.createElement("p");
+  author.classList.add("book-card__info");
+  author.textContent = book.author;
+
+  card.append(title, author);
+  return card;
+}
+
+function renderBooks(books) {
+  resultsList.innerHTML = "";
+
+  books.forEach((book) => {
+    const bookCard = createBookCard(book);
+
+    resultsList.appendChild(bookCard);
+  });
 }
 
 init();
