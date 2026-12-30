@@ -48,11 +48,19 @@ function createBookCard(book) {
   title.classList.add("book-card__title");
   title.textContent = book.title;
 
-  const author = document.createElement("p");
-  author.classList.add("book-card__info");
-  author.textContent = book.author;
+  const info = document.createElement("p");
+  info.classList.add("book-card__info");
+  info.textContent = book.year ? `${book.author}, ${book.year}` : book.author;
 
-  card.append(title, author);
+  if (book.coverId) {
+    const cover = document.createElement("img");
+    cover.classList.add("book-card__cover");
+    cover.src = `https://covers.openlibrary.org/b/id/${book.coverId}-M.jpg`;
+    cover.alt = `Cover of ${book.title}`;
+    card.append(cover);
+  }
+
+  card.append(title, info);
   return card;
 }
 
