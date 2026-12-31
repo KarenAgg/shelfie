@@ -5,6 +5,7 @@
 const resultsList = document.querySelector(".search-results");
 const searchForm = document.querySelector("#search-form");
 const searchInput = document.querySelector(".search-form__input");
+const searchMessage = document.querySelector(".search-message");
 
 // ===== CALCULATIONS =====
 
@@ -14,17 +15,14 @@ function init() {
 
 async function searchBooks(query) {
   const url = `https://openlibrary.org/search.json?q=${encodeURIComponent(query)}&limit=5&fields=key,title,author_name,cover_i,first_publish_year`;
-  try {
-    const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error(`Response status: ${response.status}`);
-    }
 
-    const result = await response.json();
-    return result.docs;
-  } catch (error) {
-    console.error(error.message);
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Response status: ${response.status}`);
   }
+
+  const result = await response.json();
+  return result.docs;
 }
 
 function formatBook(apiBook) {
@@ -77,13 +75,28 @@ async function handleSearch(event) {
   const search = searchInput.value.trim();
 
   if (search === "") {
-    return alert("Please type an author or title");
+    return showMessage("Please type an author or title");
   }
 
-  const books = await searchBooks(search);
-  const booksResult = books.map((book) => formatBook(book));
+  showMessage("Searching...");
+  try {
+    renderBooks([]);
+    const books = await searchBooks(search);
+    const booksResult = books.map((book) => formatBook(book));
+    if (booksResult.length !== 0) {
+      renderBooks(booksResult);
+      showMessage("");
+    } else {
+      showMessage("No books found");
+    }
+  } catch (error) {
+    console.error(error.message);
+    showMessage("Couldn't reach Open Library");
+  }
+}
 
-  renderBooks(booksResult);
+function showMessage(text) {
+  searchMessage.textContent = text;
 }
 
 init();
