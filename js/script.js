@@ -1,4 +1,7 @@
 "use sctrict";
+// ===== DATA =====
+
+const savedBooks = [];
 
 // ===== DOM ELEMENTS =====
 
@@ -97,6 +100,15 @@ async function handleSearch(event) {
 
 function showMessage(text) {
   searchMessage.textContent = text;
+}
+
+function saveBook(book, status) {
+  const existingBook = savedBooks.find((savedBook) => savedBook.id === book.id);
+  if (existingBook) {
+    existingBook.status = status;
+  } else {
+    savedBooks.push({ ...book, status: status });
+  }
 }
 
 init();
